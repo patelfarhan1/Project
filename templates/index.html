@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Recipe Substitution</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">Smart Recipe AI</div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Enter Recipe Ingredients</h2>
+            <p class="subtitle">Find healthy alternatives and predict dish category</p>
+            
+            <form action="/predict" method="post">
+                <textarea name="ingredients" placeholder="e.g. Flour, sugar, butter, eggs, chocolate chips..." required rows="4"></textarea>
+                <button type="submit" class="primary-btn">Analyze Recipe</button>
+            </form>
+        </div>
+
+        {% if prediction_text %}
+        <div class="card result-card">
+            <h2>{{ prediction_text }}</h2>
+            <p><strong>Original Ingredients:</strong> {{ original }}</p>
+        </div>
+
+        <div class="card warning-card">
+            <h3>Suggested Substitutions</h3>
+            <ul>
+                {% for item in suggestions %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+    </div>
+
+    
+
+</body>
+</html>
